@@ -13,6 +13,9 @@ rust-version = "1.65.0"
 
 exclude = [".github", "release.toml", "tests"]
 
+[lib]
+crate-type = ["rlib", "cdylib"]
+
 [features]
 default = ["srp-default-math", "tbc-header", "wrath-header", "integrity"]
 srp-default-math = ["num-bigint"]
@@ -21,6 +24,7 @@ integrity = ["hmac"]
 tbc-header = ["hmac"]
 wrath-header = ["hmac"]
 matrix-card = ["md5", "hmac"]
+ffi = []
 
 [dependencies.sha-1]
 # Required for SRP6 algorithm

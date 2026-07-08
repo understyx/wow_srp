@@ -95,7 +95,7 @@
 
 #![cfg_attr(docsrs, feature(doc_auto_cfg))]
 #![cfg_attr(docsrs, feature(doc_cfg))]
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 #![warn(
     clippy::perf,
     clippy::correctness,
@@ -156,6 +156,10 @@ pub mod pin;
 
 #[cfg(feature = "matrix-card")]
 pub mod matrix_card;
+
+#[cfg(feature = "ffi")]
+#[allow(unsafe_code)]
+pub mod ffi;
 
 #[cfg(test)]
 pub(crate) mod hex;
